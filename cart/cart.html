@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ตะกร้าสินค้า — Arsenal Store</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="cart.css" />
+</head>
+
+<body>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="hero__nav">
+        <a class="nav__item" href="../index.html">Home</a>
+        <a class="nav__item" href="../product/product.html">Products</a>
+        <a class="nav__item active" href="../cart/cart.html">Cart</a>
+    </nav>
+
+    <!-- ═══ PAGE HEADER ═══ -->
+    <header class="page-header">
+        <div class="page-header__inner">
+            <div>
+                <p class="page-header__label">Arsenal Store</p>
+                <h1 class="page-header__title">ตะกร้า<span>สินค้า</span></h1>
+            </div>
+            <p class="page-header__count"><span id="item-count-header">0</span> รายการ</p>
+        </div>
+    </header>
+
+    <!-- ═══ CART SECTION ═══ -->
+    <main class="cart-section">
+        <div class="cart-section__inner">
+
+            <!-- CART ITEMS -->
+            <div class="cart-col">
+                <div class="cart-col__header">
+                    <h2 class="cart-col__title">รายการสินค้า</h2>
+                    <span class="cart-col__count" id="item-count">0 รายการ</span>
+                </div>
+
+                <!-- Empty State -->
+                <div class="cart-empty" id="cart-empty">
+                    <div class="cart-empty__icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 8H12L20 44H52L56 20H16" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="24" cy="52" r="3" stroke="currentColor" stroke-width="2.5" />
+                            <circle cx="44" cy="52" r="3" stroke="currentColor" stroke-width="2.5" />
+                        </svg>
+                    </div>
+                    <p class="cart-empty__title">ตะกร้าของคุณว่างเปล่า</p>
+                    <p class="cart-empty__sub">เลือกซื้อสินค้าและเพิ่มลงในตะกร้าได้เลย</p>
+                    <a href="../product/product.html" class="cart-empty__cta">ดูสินค้าทั้งหมด →</a>
+                </div>
+
+                <!-- Cart Items List -->
+                <div class="cart-list" id="cart-list"></div>
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <aside class="cart-summary" id="cart-summary">
+                <h2 class="cart-summary__title">สรุปคำสั่งซื้อ</h2>
+
+                <div class="summary-row">
+                    <span>ราคาสินค้า</span>
+                    <span id="summary-subtotal">฿0</span>
+                </div>
+                <div class="summary-row">
+                    <span>ค่าจัดส่ง</span>
+                    <span id="summary-shipping" class="summary-free">ฟรี</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row summary-row--total">
+                    <span>ยอดรวมทั้งหมด</span>
+                    <span id="summary-total">฿0</span>
+                </div>
+
+                <button class="checkout-btn" id="checkout-btn">
+                    <span>ดำเนินการชำระเงิน</span>
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+
+                <a href="../product/product.html" class="continue-link">← ช้อปต่อ</a>
+
+                <div class="summary-badge">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>ชำระเงินปลอดภัย 100%</span>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- CONFIRM MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <h3 class="modal__title">ลบสินค้า?</h3>
+            <p class="modal__desc" id="modal-desc">ต้องการลบสินค้าออกจากตะกร้าหรือไม่?</p>
+            <div class="modal__actions">
+                <button class="modal__btn modal__btn--cancel" id="modal-cancel">ยกเลิก</button>
+                <button class="modal__btn modal__btn--confirm" id="modal-confirm">ลบสินค้า</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ITEM TEMPLATE -->
+    <template id="cart-item-template">
+        <div class="cart-item" data-id="">
+            <div class="cart-item__img-wrap">
+                <img src="" alt="" />
+                <span class="cart-item__badge"></span>
+            </div>
+            <div class="cart-item__body">
+                <div class="cart-item__top">
+                    <div>
+                        <span class="cart-item__category"></span>
+                        <p class="cart-item__name"></p>
+                    </div>
+                    <button class="cart-item__remove" aria-label="ลบสินค้า">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="cart-item__bottom">
+                    <div class="cart-item__qty">
+                        <button class="qty-btn qty-btn--minus" aria-label="ลด">−</button>
+                        <span class="qty-val">1</span>
+                        <button class="qty-btn qty-btn--plus" aria-label="เพิ่ม">+</button>
+                    </div>
+                    <p class="cart-item__price"></p>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="cart.js"></script>
+</body>
+
+</html>

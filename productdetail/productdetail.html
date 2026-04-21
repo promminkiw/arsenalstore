@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arsenal Store — Arsenal Home Jersey 2024/25</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="productdetail.css" />
+</head>
+
+<body>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="hero__nav">
+        <a class="nav__item" href="../index.html">Home</a>
+        <a class="nav__item active" href="../product/product.html">Products</a>
+        <a class="nav__item" href="../cart/cart.html">Cart</a>
+    </nav>
+
+    <!-- ═══ PRODUCT PAGE ═══ -->
+    <div class="product-page">
+
+        <!-- ── GALLERY ── -->
+        <div class="gallery" id="gallery">
+            <div class="gallery__main">
+                <img id="main-img" src="../img/home-kit.png" alt="Arsenal Home Jersey 2024/25" />
+                <span class="gallery__badge">NEW</span>
+            </div>
+        </div>
+
+        <!-- ── INFO ── -->
+        <div class="info">
+            <p class="info__label">Home Kit · 2024/25</p>
+            <h1 class="info__title">Arsenal<br /><span>Home Jersey</span></h1>
+
+            <!-- Rating -->
+            <div class="info__rating">
+                <div class="stars" id="stars"></div>
+                <span class="info__rating-text"><span>4.8</span> · 128 รีวิว</span>
+            </div>
+
+            <!-- Price -->
+            <div class="info__price-row">
+                <span class="info__price">฿2,590</span>
+            </div>
+
+            <!-- Description -->
+            <p class="info__desc">
+                เสื้อ Arsenal Home 2024/25 ผลิตจากผ้า Dri-FIT ADV สำหรับทั้งผู้ชายและผู้หญิง
+                ออกแบบเพื่อสวมใส่ในสนามและชีวิตประจำวัน ให้ความรู้สึกเบาสบาย ระบายอากาศได้ดี
+                พร้อมลาย Gunners ที่ได้รับแรงบันดาลใจจากแฟชั่นยุค 1970s
+            </p>
+
+            <!-- Size -->
+            <div class="section-label">
+                <span>เลือกไซส์</span>
+            </div>
+            <div class="size-grid" id="size-grid">
+                <button class="size-btn" data-size="XS">XS</button>
+                <button class="size-btn" data-size="S">S</button>
+                <button class="size-btn" data-size="M">M</button>
+                <button class="size-btn selected" data-size="L">L</button>
+                <button class="size-btn disabled" data-size="XL">XL</button>
+                <button class="size-btn" data-size="XXL">XXL</button>
+                <button class="size-btn" data-size="XXXL">XXXL</button>
+            </div>
+
+            <!-- Qty + CTA -->
+            <div class="cta-row">
+                <div class="qty-wrap">
+                    <button class="qty-btn" id="qty-minus" aria-label="Decrease">−</button>
+                    <span class="qty-value" id="qty-val">1</span>
+                    <button class="qty-btn" id="qty-plus" aria-label="Increase">+</button>
+                </div>
+                <button class="btn-cart" id="add-to-cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    เพิ่มไปยังตะกร้า
+                </button>
+                <button class="btn-wish" id="wish-btn" aria-label="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <!-- Go to cart -->
+            <a href="../cart/cart.html" class="btn-go-cart">
+                <i class="fa-solid fa-arrow-right"></i>
+                ไปยังตะกร้าสินค้า
+            </a>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature">
+                    <i class="fa-solid fa-check"></i>
+                    <span class="feature__title">ของแท้<br />100%</span>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-lock"></i>
+                    <span class="feature__title">ส่งฟรี<br />เมื่อซื้อ 2 ชิ้น</span>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span class="feature__title">คืนสินค้า<br />30 วัน</span>
+                </div>
+            </div>
+
+            <!-- Accordion -->
+            <div class="accordion">
+                <div class="accordion__item open">
+                    <div class="accordion__head">
+                        ข้อมูลสินค้า
+                        <span class="accordion__icon"></span>
+                    </div>
+                    <div class="accordion__body">
+                        <div class="accordion__content">
+                            <table class="spec-table">
+                                <tr>
+                                    <td>วัสดุ</td>
+                                    <td>100% Recycled Polyester</td>
+                                </tr>
+                                <tr>
+                                    <td>เทคโนโลยี</td>
+                                    <td>Nike Dri-FIT ADV</td>
+                                </tr>
+                                <tr>
+                                    <td>ฤดูกาล</td>
+                                    <td>2024/25</td>
+                                </tr>
+                                <tr>
+                                    <td>ทีม</td>
+                                    <td>Arsenal FC</td>
+                                </tr>
+                                <tr>
+                                    <td>ประเภท</td>
+                                    <td>Home Jersey (Authentic)</td>
+                                </tr>
+                                <tr>
+                                    <td>สี</td>
+                                    <td>Red / White</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion__item">
+                    <div class="accordion__head">
+                        การดูแลรักษา
+                        <span class="accordion__icon"></span>
+                    </div>
+                    <div class="accordion__body">
+                        <div class="accordion__content">
+                            ซักเครื่องด้วยน้ำเย็น อุณหภูมิไม่เกิน 30°C ไม่ควรซักรวมกับเสื้อผ้าสีเข้ม
+                            ห้ามฟอกขาว ห้ามอบด้วยความร้อน และแนะนำให้ผึ่งลมแทนการใช้เครื่องอบผ้า
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion__item">
+                    <div class="accordion__head">
+                        การจัดส่ง
+                        <span class="accordion__icon"></span>
+                    </div>
+                    <div class="accordion__body">
+                        <div class="accordion__content">
+                            จัดส่งทั่วประเทศ ภายใน 2–4 วันทำการ ส่งฟรีเมื่อซื้อครบ ฿2,000
+                            สามารถติดตามพัสดุได้ผ่านแอปหลังจากได้รับ SMS ยืนยัน
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast__dot"></span>
+        <span id="toast-msg">เพิ่มสินค้าลงตะกร้าแล้ว</span>
+    </div>
+    <script src="productdetail.js"></script>
+</body>
+
+</html>

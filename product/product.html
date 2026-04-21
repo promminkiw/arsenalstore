@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsenal Store — สินค้าทั้งหมด</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="product.css" />
+</head>
+
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="hero__nav">
+    <a class="nav__item" href="../index.html">Home</a>
+    <a class="nav__item active" href="index.html">Products</a>
+    <a class="nav__item" href="../cart/cart.html">Cart</a>
+  </nav>
+
+  <!-- ═══ PAGE HEADER ═══ -->
+  <header class="page-header">
+    <div class="page-header__inner">
+      <div>
+        <p class="page-header__label">Arsenal Store</p>
+        <h1 class="page-header__title">สินค้า<span>ทั้งหมด</span></h1>
+      </div>
+      <p class="page-header__count"><span id="result-count">0</span> รายการ</p>
+    </div>
+  </header>
+
+  <!-- ═══ SEARCH + FILTER BAR ═══ -->
+  <div class="filter-bar">
+    <div class="filter-bar__inner">
+
+      <!-- Search input -->
+      <div class="search-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" class="search-wrap__icon" fill="none" viewBox="0 0 24 24"
+          stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+        <input id="search-input" class="search-wrap__input" type="text" placeholder="ค้นหาสินค้า เช่น Home Kit, Scarf…"
+          autocomplete="off" />
+        <button class="search-wrap__clear" id="clear-btn" aria-label="Clear">✕</button>
+      </div>
+
+      <!-- Category filter pills -->
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill pill--active" data-cat="all">ทั้งหมด</button>
+        <button class="pill" data-cat="Home Kit">Home Kit</button>
+        <button class="pill" data-cat="Away Kit">Away Kit</button>
+        <button class="pill" data-cat="Third Kit">Third Kit</button>
+        <button class="pill" data-cat="Training">Training</button>
+      </div>
+
+      <!-- Sort -->
+      <select class="sort-select" id="sort-select">
+        <option value="default">เรียงตาม: ค่าเริ่มต้น</option>
+        <option value="price-asc">ราคา: ต่ำ → สูง</option>
+        <option value="price-desc">ราคา: สูง → ต่ำ</option>
+        <option value="name-asc">ชื่อ A → Z</option>
+      </select>
+
+    </div>
+  </div>
+
+  <!-- ═══ PRODUCT GRID ═══ -->
+  <main class="shop">
+    <div class="shop__grid" id="product-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="m15.75 15.75-2.489-2.489m0 0a3.375 3.375 0 1 0-4.773-4.773 3.375 3.375 0 0 0 4.774 4.774ZM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+      </svg>
+      <p class="empty-state__title">ไม่พบสินค้า</p>
+      <p class="empty-state__sub">ลองค้นหาด้วยคำอื่น หรือเลือกประเภทสินค้าใหม่</p>
+      <button class="empty-state__reset" id="reset-btn">รีเซ็ตการค้นหา</button>
+    </div>
+  </main>
+
+  <!-- ═══ CARD TEMPLATE ═══ -->
+  <template id="card-template">
+    <a class="card" href="../productdetail/productdetail.html">
+      <div class="card__img-wrap">
+        <img loading="lazy" />
+        <span class="card__badge"></span>
+      </div>
+      <div class="card__info">
+        <span class="card__category"></span>
+        <p class="card__name"></p>
+        <div class="card__footer">
+          <p class="card__price">
+            <span class="card__price--old"></span>
+            <span class="card__price--current"></span>
+          </p>
+          <button class="card__add" aria-label="Add to cart" onclick="event.preventDefault()">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </a>
+  </template>
+
+  <script src="product.js"></script>
+</body>
+
+</html>

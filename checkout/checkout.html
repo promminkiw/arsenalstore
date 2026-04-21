@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ชำระเงิน — Arsenal Store</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="checkout.css" />
+</head>
+
+<body>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="hero__nav">
+        <a class="nav__item" href="../index.html">Home</a>
+        <a class="nav__item" href="../product/product.html">Products</a>
+        <a class="nav__item" href="../cart/cart.html">Cart</a>
+    </nav>
+
+    <!-- ═══ PAGE HEADER ═══ -->
+    <header class="page-header">
+        <div class="page-header__inner">
+            <div>
+                <p class="page-header__label">Arsenal Store</p>
+                <h1 class="page-header__title">ชำระ<span>เงิน</span></h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ CHECKOUT BODY ═══ -->
+    <main class="checkout-section">
+        <div class="checkout-section__inner">
+
+            <!-- ── LEFT: FORMS ── -->
+            <div class="checkout-forms">
+
+                <!-- SHIPPING INFO -->
+                <section class="form-card" id="section-shipping">
+                    <div class="form-card__header">
+                        <div class="form-card__step">01</div>
+                        <div>
+                            <h2 class="form-card__title">ข้อมูลการจัดส่ง</h2>
+                            <p class="form-card__sub">กรอกที่อยู่สำหรับจัดส่งสินค้า</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field field--half">
+                            <label class="field__label" for="first-name">ชื่อ <span class="c">*</span></label>
+                            <input class="field__input" type="text" id="first-name" placeholder="ชื่อจริง"
+                                autocomplete="given-name" />
+                            <span class="field__err" id="err-first-name"></span>
+                        </div>
+                        <div class="field field--half">
+                            <label class="field__label" for="last-name">นามสกุล <span class="field__req">*</span></label>
+                            <input class="field__input" type="text" id="last-name" placeholder="นามสกุล"
+                                autocomplete="family-name" />
+                            <span class="field__err" id="err-last-name"></span>
+                        </div>
+                        <div class="field field--full">
+                            <label class="field__label" for="email">อีเมล <span class="field__req">*</span></label>
+                            <input class="field__input" type="email" id="email" placeholder="email@example.com"
+                                autocomplete="email" />
+                            <span class="field__err" id="err-email"></span>
+                        </div>
+                        <div class="field field--full">
+                            <label class="field__label" for="phone">เบอร์โทรศัพท์ <span
+                                    class="field__req">*</span></label>
+                            <input class="field__input" type="tel" id="phone" placeholder="08X-XXX-XXXX"
+                                autocomplete="tel" />
+                            <span class="field__err" id="err-phone"></span>
+                        </div>
+                        <div class="field field--full">
+                            <label class="field__label" for="address">ที่อยู่ <span class="field__req">*</span></label>
+                            <input class="field__input" type="text" id="address" placeholder="บ้านเลขที่ ถนน ซอย"
+                                autocomplete="street-address" />
+                            <span class="field__err" id="err-address"></span>
+                        </div>
+                        <div class="field field--half">
+                            <label class="field__label" for="district">แขวง/ตำบล</label>
+                            <input class="field__input" type="text" id="district" placeholder="แขวง/ตำบล" />
+                        </div>
+                        <div class="field field--half">
+                            <label class="field__label" for="city">เขต/อำเภอ <span class="field__req">*</span></label>
+                            <input class="field__input" type="text" id="city" placeholder="เขต/อำเภอ"
+                                autocomplete="address-level2" />
+                            <span class="field__err" id="err-city"></span>
+                        </div>
+                        <div class="field field--half">
+                            <label class="field__label" for="province">จังหวัด <span class="field__req">*</span></label>
+                            <select class="field__input field__select" id="province" autocomplete="address-level1">
+                                <option value="">เลือกจังหวัด</option>
+                                <option>กรุงเทพมหานคร</option>
+                                <option>ขอนแก่น</option>
+                            </select>
+                            <span class="field__err" id="err-province"></span>
+                        </div>
+                        <div class="field field--half">
+                            <label class="field__label" for="postcode">รหัสไปรษณีย์ <span
+                                    class="field__req">*</span></label>
+                            <input class="field__input" type="text" id="postcode" placeholder="10100" maxlength="5"
+                                autocomplete="postal-code" />
+                            <span class="field__err" id="err-postcode"></span>
+                        </div>
+                        <div class="field field--full">
+                            <label class="field__label" for="note">หมายเหตุสำหรับผู้จัดส่ง (ถ้ามี)</label>
+                            <textarea class="field__input field__textarea" id="note"
+                                placeholder="เช่น ฝากไว้ที่นิติบุคคล / โทรก่อนส่ง…" rows="3"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PAYMENT METHOD -->
+                <section class="form-card" id="section-payment">
+                    <div class="form-card__header">
+                        <div class="form-card__step">02</div>
+                        <div>
+                            <h2 class="form-card__title">วิธีชำระเงิน</h2>
+                            <p class="form-card__sub">เลือกช่องทางชำระเงินที่ต้องการ</p>
+                        </div>
+                    </div>
+
+                    <!-- Payment tabs -->
+                    <div class="pay-tabs" id="pay-tabs">
+                        <button class="pay-tab pay-tab--active" data-tab="credit">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor"
+                                    stroke-width="1.8" />
+                                <line x1="2" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.8" />
+                                <line x1="6" y1="15" x2="10" y2="15" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <span>บัตรเครดิต / เดบิต</span>
+                        </button>
+                        <button class="pay-tab" data-tab="paypal">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M7 11.5c0 0 .5-4 5-4s5 2 4 5-3.5 3.5-5 3.5H9.5L8.5 20H5.5l2-13h5c3 0 6 1.5 5.5 5.5S15 17 12 17H9.5"
+                                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>PayPal</span>
+                        </button>
+                    </div>
+
+                    <!-- Credit Card Panel -->
+                    <div class="pay-panel" id="panel-credit">
+                        <div class="card-brands">
+
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field field--full">
+                                <label class="field__label" for="card-name">ชื่อบนบัตร <span
+                                        class="field__req">*</span></label>
+                                <input class="field__input" type="text" id="card-name"
+                                    placeholder="ชื่อ-นามสกุล ภาษาอังกฤษ" autocomplete="cc-name" />
+                                <span class="field__err" id="err-card-name"></span>
+                            </div>
+                            <div class="field field--full">
+                                <label class="field__label" for="card-number">หมายเลขบัตร <span
+                                        class="field__req">*</span></label>
+                                <div class="field__icon-wrap">
+                                    <svg class="field__icon" viewBox="0 0 24 24" fill="none">
+                                        <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor"
+                                            stroke-width="1.8" />
+                                        <line x1="2" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.8" />
+                                    </svg>
+                                    <input class="field__input field__input--icon" type="text" id="card-number"
+                                        placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number" />
+                                </div>
+                                <span class="field__err" id="err-card-number"></span>
+                            </div>
+                            <div class="field field--half">
+                                <label class="field__label" for="card-expiry">วันหมดอายุ <span
+                                        class="field__req">*</span></label>
+                                <input class="field__input" type="text" id="card-expiry" placeholder="MM / YY"
+                                    maxlength="7" autocomplete="cc-exp" />
+                                <span class="field__err" id="err-card-expiry"></span>
+                            </div>
+                            <div class="field field--half">
+                                <label class="field__label" for="card-cvv">
+                                    CVV <span class="field__req">*</span>
+                                    <button class="cvv-hint" type="button" id="cvv-hint-btn"
+                                        aria-label="CVV คืออะไร?">?</button>
+                                </label>
+                                <input class="field__input" type="password" id="card-cvv" placeholder="•••"
+                                    maxlength="4" autocomplete="cc-csc" />
+                                <span class="field__err" id="err-card-cvv"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PayPal Panel -->
+                    <div class="pay-panel pay-panel--hidden" id="panel-paypal">
+                        <div class="paypal-box">
+                            <div class="paypal-logo">
+                                <svg viewBox="0 0 124 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <text x="0" y="26" font-family="'Barlow Condensed', sans-serif" font-size="28"
+                                        font-weight="600" fill="#003087">Pay</text>
+                                    <text x="46" y="26" font-family="'Barlow Condensed', sans-serif" font-size="28"
+                                        font-weight="600" fill="#009cde">Pal</text>
+                                </svg>
+                            </div>
+                            <p class="paypal-desc">คุณจะถูกพาไปยังหน้า PayPal เพื่อทำการชำระเงินอย่างปลอดภัย</p>
+                            <ul class="paypal-perks">
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 6L9 17l-5-5" stroke="#C8A96E" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    ไม่ต้องกรอกข้อมูลบัตรใหม่
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 6L9 17l-5-5" stroke="#C8A96E" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    ระบบปกป้องผู้ซื้อจาก PayPal
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 6L9 17l-5-5" stroke="#C8A96E" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    รองรับการผ่อนชำระผ่าน PayPal
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- ── RIGHT: ORDER SUMMARY ── -->
+            <aside class="order-summary">
+                <h2 class="order-summary__title">สรุปคำสั่งซื้อ</h2>
+
+                <!-- Items list -->
+                <div class="order-items" id="order-items">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div class="order-divider"></div>
+
+                <div class="order-row">
+                    <span>ราคาสินค้า</span>
+                    <span id="order-subtotal">฿0</span>
+                </div>
+                <div class="order-row">
+                    <span>ค่าจัดส่ง</span>
+                    <span class="order-free">ฟรี</span>
+                </div>
+
+                <div class="order-divider"></div>
+
+                <div class="order-row order-row--total">
+                    <span>ยอดรวมทั้งหมด</span>
+                    <span id="order-total">฿0</span>
+                </div>
+
+                <button class="place-order-btn" id="place-order-btn">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span id="place-order-label">ยืนยันและชำระเงิน</span>
+                </button>
+
+                <a href="../cart/cart.html" class="back-to-cart">← กลับไปตะกร้าสินค้า</a>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ═══ SUCCESS OVERLAY ═══ -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-box">
+            <div class="success-icon">
+                <svg viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="38" stroke="#C8A96E" stroke-width="3" />
+                    <path d="M24 40l12 12 20-20" stroke="#C8A96E" stroke-width="3.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h2 class="success-title">ชำระเงินสำเร็จ!</h2>
+            <p class="success-sub">ขอบคุณที่เลือกซื้อสินค้ากับ Arsenal Store<br>คุณจะได้รับอีเมลยืนยันคำสั่งซื้อในไม่ช้า
+            </p>
+            <div class="success-order-no">ORDER #<span id="success-order-no"></span></div>
+            <a href="../index.html" class="success-cta">กลับหน้าหลัก</a>
+        </div>
+    </div>
+
+    <!-- ═══ TOAST ═══ -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+
+</html>

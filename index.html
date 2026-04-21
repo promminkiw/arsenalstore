@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsenal Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="hero__nav">
+    <a class="nav__item active" href="index.html">Home</a>
+    <a class="nav__item" href="/product/product.html">Products</a>
+    <a class="nav__item" href="/cart/cart.html">Cart</a>
+  </nav>
+
+  <!-- ═══ SECTION 1 — HERO ═══ -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__shafts"></div>
+
+    <div class="hero__bg-image">
+      <img src="./img/arsenal-wallpaper.png" alt="Arsenal Player" />
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__text hero__text--left">
+        <a href="index.html">
+          <p class="hero__heading">ARSENAL</p>
+          <p class="hero__sub">คอลเลกชันใหม่ล่าสุด</p>
+        </a>
+        <div class="hero__accent"></div>
+      </div>
+      <div class="hero__text hero__text--right">
+        <a href="./product/product.html">
+          <p class="hero__heading">STORE</p>
+          <p class="hero__sub">ช้อปเลยตอนนี้</p>
+        </a>
+        <div class="hero__accent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 2 — SPLIT ═══ -->
+  <section class="split">
+    <div class="split__left">
+      <div class="split__top">
+        <h2 class="split__heading">เสื้อแข่ง<br>ฤดูกาลใหม่<br>ล่าสุด</h2>
+        <a href="./product/product.html" class="split__cta">ดูสินค้า</a>
+      </div>
+      <div class="split__bottom">
+        <p class="split__desc">
+          พบกับเสื้อแข่ง Arsenal ของแท้ ดีไซน์ใหม่ล่าสุด
+          พร้อมเทคโนโลยีระบายอากาศ ใส่สบาย เหมาะทั้งใส่เชียร์และใส่เล่นกีฬา
+        </p>
+      </div>
+    </div>
+    <div class="split__right">
+      <img src="./img/gyokeres.jpg" alt="Arsenal Kit" />
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 3 — PRODUCT GRID ═══ -->
+  <section class="shop">
+
+    <div class="shop__header">
+      <h2 class="shop__title">สินค้า<span>แนะนำ</span></h2>
+      <a href="./product/product.html" class="shop__view-all">ดูทั้งหมด →</a>
+    </div>
+
+    <div class="shop__grid">
+
+      <!-- Card 1 -->
+      <a class="card" href="./productdetail/productdetail.html">
+        <div class="card__img-wrap">
+          <img src="./img/home-kit.png" alt="Home Kit 2024/25" />
+          <span class="card__badge card__badge--new">NEW</span>
+        </div>
+        <div class="card__info">
+          <span class="card__category">Home Kit</span>
+          <p class="card__name">Arsenal Home Jersey 2024/25</p>
+          <div class="card__footer">
+            <p class="card__price">฿2,590</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a class="card" href="#">
+        <div class="card__img-wrap">
+          <img src="./img/away-kit.png" alt="Away Kit 2024/25" />
+          <span class="card__badge card__badge--new">NEW</span>
+        </div>
+        <div class="card__info">
+          <span class="card__category">Away Kit</span>
+          <p class="card__name">Arsenal Away Jersey 2024/25</p>
+          <div class="card__footer">
+            <p class="card__price">฿2,590</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a class="card" href="#">
+        <div class="card__img-wrap">
+          <img src="./img/training-kit.png" alt="Training Top" />
+          <span class="card__badge card__badge--sale">SALE</span>
+        </div>
+        <div class="card__info">
+          <span class="card__category">Training</span>
+          <p class="card__name">Arsenal Training Top</p>
+          <div class="card__footer">
+            <p class="card__price">
+              <span class="card__price--old">฿1,890</span>฿1,290
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a class="card" href="#">
+        <div class="card__img-wrap">
+          <img src="./img/lmited-kit.png" alt="Limited Kit" />
+          <span class="card__badge card__badge--gold">LIMITED</span>
+        </div>
+        <div class="card__info">
+          <span class="card__category">Accessories</span>
+          <p class="card__name">Arsenal Cannon Scarf</p>
+          <div class="card__footer">
+            <p class="card__price">฿890</p>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+</body>
+
+</html>
